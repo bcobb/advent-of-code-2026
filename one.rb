@@ -1,15 +1,21 @@
 module One
   class Main
-    def self.run(input_path)
-      solve(File.read(input_path))
+    def self.id_frequency(input)
+      input.lines.map { |line| line.strip.to_i }.tally.sort_by(&:last).to_a
     end
 
-    def self.solve(input)
-      input.lines.map { |line| line.strip.to_i }.tally.sort_by(&:last).to_a.last(3).map(&:first).reduce(&:*)
+    def self.part_one(input)
+      id_frequency(input).last(3).map(&:first).reduce(&:*)
+    end
+
+    def self.part_two(input)
+      id_frequency(input).first(3).map(&:first).reduce(&:*)
     end
   end
 end
 
 if $0 == __FILE__
-  puts One::Main.run(ARGV[0])
+  input = File.read(ARGV[0])
+  puts One::Main.part_one(input)
+  puts One::Main.part_two(input)
 end
