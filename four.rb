@@ -14,6 +14,10 @@ module Four
       @barcodes.sum { |barcode| find_barcode_length(barcode) }
     end
 
+    def part_two
+      find_barcode_length(@barcodes.reduce(&:+))
+    end
+
     def find_barcode_length(barcode)
       length_guess = 1
 
@@ -57,4 +61,5 @@ end
 
 if $0 == __FILE__
   puts(Four::Main.from_input(File.read(ARGV[0])).part_one)
+  puts(Four::Main.from_input(File.read(ARGV[0])).part_two)
 end
